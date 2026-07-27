@@ -113,16 +113,8 @@ python3 -m pip install -U \
   pytest-repeat pytest-rerunfailures pytest setuptools
 sudo apt install -y python3-colcon-common-extensions
 
-### 7. xpad (F710 XInput / Xbox 패드) DKMS #######################
-# 헤더 없으면 빌드 실패하므로 non-fatal 처리 (|| true)
-if [ -d "/lib/modules/$(uname -r)/build" ]; then
-  if [ ! -d /usr/src/xpad-0.4 ]; then
-    sudo git clone https://github.com/paroj/xpad.git /usr/src/xpad-0.4
-  fi
-  sudo dkms install -m xpad -v 0.4 || echo "WARN: xpad DKMS 실패 -> 헤더/커널 확인 필요"
-else
-  echo "WARN: 커널 헤더 없음 -> xpad DKMS 스킵"
-fi
+### 7. 조이스틱용 설치 #######################
+sudo apt install ros-jazzy-joy ros-jazzy-teleop-twist-joy
 
 ### 8. udev rules (Hokuyo / VESC / F710) #########################
 # 'sudo echo' 은 무의미(리다이렉트는 유저 셸에서 실행) -> tee 만 sudo
