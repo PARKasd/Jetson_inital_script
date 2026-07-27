@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# F1TENTH 환경 셋업 (Ubuntu 22.04 / ROS2 jazzy)
+# F1TENTH 환경 셋업 (Ubuntu 24.04 / ROS2 jazzy)
 # 실행: bash setup.sh      <- sudo 붙이지 말 것 (workspace root 소유 방지)
 #
 set -euo pipefail
