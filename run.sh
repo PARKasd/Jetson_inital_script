@@ -151,8 +151,9 @@ sudo apt purge -y thunderbird rhythmbox cheese transmission-gtk \
   aisleriot gnome-mahjongg gnome-mines gnome-sudoku gnome-todo \
   shotwell remmina
 sudo snap remove firefox           # snap remove 엔 -y 없음
-sudo apt install -y chromium-browser
 sudo apt autoremove -y
+sudo systemctl set-default multi-user.target
+
 
 ### 12. reboot ##################################################
 echo "==== 셋업 완료. 5초 후 리부트 ===="
