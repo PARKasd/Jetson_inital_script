@@ -130,10 +130,9 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 mkdir -p "$HOME/f1tenth_ws/src"
 cd "$HOME/f1tenth_ws/src"
 if [ ! -d f1tenth_system ]; then
-  git clone --branch jazzy-devel https://github.com/f1tenth/f1tenth_system.git
+  git clone --branch jazzy-devel git@github.com:PARKasd/f1tenth_system_jazzy.git
 fi
 cd f1tenth_system
-git submodule update --init --recursive --remote
 
 cd "$HOME/f1tenth_ws"
 # rosdep init 최초 1회 (이미 되어있으면 무시)
@@ -153,7 +152,7 @@ sudo apt purge -y thunderbird rhythmbox cheese transmission-gtk \
 sudo snap remove firefox           # snap remove 엔 -y 없음
 sudo apt autoremove -y
 sudo systemctl set-default multi-user.target
-
+sudo apt install chromium-browser
 
 ### 12. reboot ##################################################
 echo "==== 셋업 완료. 5초 후 리부트 ===="
