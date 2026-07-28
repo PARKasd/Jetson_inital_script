@@ -134,9 +134,8 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 mkdir -p "$HOME/f1tenth_ws/src"
 cd "$HOME/f1tenth_ws/src"
 if [ ! -d f1tenth_system ]; then
-  git clone --branch jazzy-devel git@github.com:PARKasd/f1tenth_system_jazzy.git
+  git clone --branch jazzy-devel https://github.com/PARKasd/f1tenth_system_jazzy.git
 fi
-cd f1tenth_system
 
 cd "$HOME/f1tenth_ws"
 # rosdep init 최초 1회 (이미 되어있으면 무시)
