@@ -90,7 +90,8 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-a
 sudo apt update
 sudo apt install -y ros-jazzy-desktop ros-jazzy-ros-base ros-dev-tools
 
-{
+# 재실행 대비: grep 가드로 중복 append 방지
+grep -qF "/opt/ros/jazzy/setup.zsh" "$HOME/.zshrc" || {
   echo "source /opt/ros/jazzy/setup.zsh"
   echo "alias cb='colcon build --symlink-install'"
   echo "alias sc='source install/setup.zsh'"
@@ -105,16 +106,19 @@ source /opt/ros/jazzy/setup.bash
 set -u
 
 ### 6. dev / lint deps ###########################################
-sudo apt install -y python3-pip python3-pytest-cov ros-dev-tools
-python3 -m pip install -U \
-  flake8-blind-except flake8-builtins flake8-class-newline \
-  flake8-comprehensions flake8-deprecated flake8-docstrings \
-  flake8-import-order flake8-quotes \
-  pytest-repeat pytest-rerunfailures pytest setuptools
+# Ubuntu 24.04는 PEP 668(externally-managed-environment)로 시스템 pip 설치 차단
+# -> ROS2 Jazzy 공식 문서대로 전부 apt 패키지로 설치
+sudo apt install -y python3-pip python3-pytest-cov ros-dev-tools \
+  python3-flake8-blind-except python3-flake8-builtins \
+  python3-flake8-class-newline python3-flake8-comprehensions \
+  python3-flake8-deprecated python3-flake8-docstrings \
+  python3-flake8-import-order python3-flake8-quotes \
+  python3-pytest-repeat python3-pytest-rerunfailures \
+  python3-pytest python3-setuptools
 sudo apt install -y python3-colcon-common-extensions
 
 ### 7. 조이스틱용 설치 #######################
-sudo apt install ros-jazzy-joy ros-jazzy-teleop-twist-joy
+sudo apt install -y ros-jazzy-joy ros-jazzy-teleop-twist-joy
 
 ### 8. udev rules (Hokuyo / VESC / F710) #########################
 # 'sudo echo' 은 무의미(리다이렉트는 유저 셸에서 실행) -> tee 만 sudo
@@ -142,7 +146,8 @@ rosdep install --include-eol --from-paths src -i -y --rosdistro=jazzy
 sudo apt install -y ros-jazzy-asio-cmake-module
 colcon build
 
-echo "alias f110='cd \$HOME/f1tenth_ws && source install/setup.zsh && ros2 launch f1tenth_stack bringup_launch.py'" >> "$HOME/.zshrc"
+grep -qF "alias f110=" "$HOME/.zshrc" || \
+  echo "alias f110='cd \$HOME/f1tenth_ws && source install/setup.zsh && ros2 launch f1tenth_stack bringup_launch.py'" >> "$HOME/.zshrc"
 
 ### 11. bloat 제거 ###############################################
 sudo apt purge -y 'libreoffice*'
@@ -152,7 +157,7 @@ sudo apt purge -y thunderbird rhythmbox cheese transmission-gtk \
 sudo snap remove firefox           # snap remove 엔 -y 없음
 sudo apt autoremove -y
 sudo systemctl set-default multi-user.target
-sudo apt install chromium-browser
+sudo apt install -y chromium-browser
 
 ### 12. reboot ##################################################
 echo "==== 셋업 완료. 5초 후 리부트 ===="
