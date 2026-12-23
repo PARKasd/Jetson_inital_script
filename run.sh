@@ -155,7 +155,7 @@ sudo apt purge -y thunderbird rhythmbox cheese transmission-gtk \
   shotwell remmina
 sudo snap remove firefox           # snap remove 엔 -y 없음
 sudo apt autoremove -y
-sudo systemctl set-default multi-user.target
+# sudo systemctl set-default multi-user.target
 sudo apt install -y chromium-browser
 
 ### 12. 키보드 레이아웃 롤백 (kr104 -> kr / pc104) ##############
