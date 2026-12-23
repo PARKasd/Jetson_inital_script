@@ -196,6 +196,9 @@ else
 fi
 
 ### 12.3 GUI 세션 설정 (input-sources) ##########################
+# ibus-hangul 설치 -> org.freedesktop.ibus.engine.hangul 스키마 생성 (gsettings 전에 필요)
+sudo apt install -y ibus-hangul || echo "WARN: ibus-hangul 설치 실패"
+
 # GUI_OK 는 아래 13 에서도 사용
 if [ -S "/run/user/$(id -u)/bus" ]; then
   export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
@@ -206,13 +209,17 @@ else
 fi
 
 if [ "$GUI_OK" = "1" ]; then
-  # kr+kr104 -> kr 로 롤백
+  # xkb 'kr' + ibus 혼용 대신 ibus-hangul 단독 사용 (Super+Space 가 xkb kr 에 멈추지 않도록)
   gsettings set org.gnome.desktop.input-sources sources \
-    "[('xkb','kr'),('ibus','hangul')]" 2>/dev/null \
+    "[('ibus','hangul')]" 2>/dev/null \
     || echo "WARN: input-sources 설정 실패"
+  # US/104키 배열에서도 Right Alt 를 Hangul 키로 사용
+  gsettings set org.gnome.desktop.input-sources xkb-options \
+    "['korean:ralt_hangul']" 2>/dev/null \
+    || echo "WARN: xkb-options 설정 실패"
   gsettings set org.freedesktop.ibus.engine.hangul switch-keys 'Hangul' 2>/dev/null \
     || echo "WARN: switch-keys 설정 실패"
-  echo "input-sources -> [('xkb','kr'),('ibus','hangul')]"
+  echo "input-sources -> [('ibus','hangul')], xkb-options -> ['korean:ralt_hangul']"
 fi
 
 ### 13. Chromium GNOME 즐겨찾기(dash) 등록 ######################
